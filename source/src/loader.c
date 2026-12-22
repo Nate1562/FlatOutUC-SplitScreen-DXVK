@@ -7,10 +7,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 #define STD __attribute__((stdcall))
 
+extern STD void *CreateFileA(const char *, u32, u32, void *, u32, u32, void *);
+extern STD u32 SetFilePointer(void *, u32, u32 *, u32);
+extern STD int WriteFile(void *, const void *, u32, u32 *, void *);
+extern STD int CloseHandle(void *);
 extern STD int VirtualProtect(void *, u32, u32, u32 *);
 extern STD int FlushInstructionCache(void *, const void *, u32);
 extern STD void *GetCurrentProcess(void);
-extern STD u32 GetSystemDirectoryA(char *, u32);
+extern STD u32 GetModuleFileNameA(void *, char *, u32);
 extern STD void *LoadLibraryA(const char *);
 extern STD void *GetProcAddress(void *, const char *);
 extern STD int MessageBoxA(void *, const char *, const char *, u32);
@@ -38,17 +42,35 @@ static void put_hex(char *p, u32 v) {
     for (i = 7; i >= 0; i--) { p[i] = "0123456789ABCDEF"[v & 15]; v >>= 4; }
 }
 
-static void init_proxy(void) {
+static void init_proxy(void *inst) {
     char path[300];
-    u32 n = GetSystemDirectoryA(path, 260);
-    static const char tail[] = "\\d3d9.dll";
-    u32 i;
+    u32 n, i;
     void *h;
-    if (n == 0 || n > 260) return;
-    for (i = 0; i < sizeof(tail); i++) path[n + i] = tail[i];
+
+    /* Get the full path of this proxy DLL */
+    n = GetModuleFileNameA(inst, path, sizeof(path));
+    if (n == 0 || n >= sizeof(path)) return;
+
+    /* Find the last directory separator */
+    while (n > 0 && path[n - 1] != '\\' && path[n - 1] != '/')
+        n--;
+
+    /* Append the DXVK DLL filename */
+    {
+        static const char tail[] = "d3d9_dxvk.dll";
+        if (n + sizeof(tail) > sizeof(path)) return;
+
+        for (i = 0; i < sizeof(tail); i++)
+            path[n + i] = tail[i];
+    }
+
+    /* Load DXVK from the proxy DLL's directory */
     h = LoadLibraryA(path);
     if (!h) return;
-    for (i = 0; i < g_nexp; i++) g_real[i] = GetProcAddress(h, g_names[i]);
+
+    /* Resolve the real Direct3D 9 exports */
+    for (i = 0; i < g_nexp; i++)
+        g_real[i] = GetProcAddress(h, g_names[i]);
 }
 
 static void apply_patches(void) {
@@ -147,7 +169,7 @@ void ms_restore(void);
 STD int DllMain(void *inst, u32 reason, void *reserved) {
     (void)inst; (void)reserved;
     if (reason == 1) {
-        init_proxy();
+        init_proxy(inst);
         apply_patches();
         ms_log("d3d9.dll v63 loaded, patches applied", 24);
     } else if (reason == 0) ms_restore();
