@@ -11,6 +11,12 @@ It works as a `d3d9.dll` proxy placed next to the game. **`Fouc.exe` on disk is 
 
 > Status: experimental community project. Reports with `multiscreen.log` attached are very welcome (see [Troubleshooting](#troubleshooting)).
 
+## This Fork
+
+The purpose of this fork is to fix the performance issues at high resolutions such as 4K by utilizing 2 other projects:
+- LAA-Patcher by MehranSpL (https://github.com/MehranSpL/LAA-Patcher)
+- dxvk by doitsujin (https://github.com/doitsujin/dxvk)
+
 ## Features
 
 **Players and controllers**
@@ -40,20 +46,31 @@ It works as a `d3d9.dll` proxy placed next to the game. **`Fouc.exe` on disk is 
 ## Requirements
 
 - *FlatOut: Ultimate Carnage* for PC with the **original, unpatched `Fouc.exe`**. If the executable differs, the patch is not applied and a message box says so.
-- Windows with Direct3D 9 (the game itself).
+- 7-zip from https://www.7-zip.org/ or another archiving program capable of extracting .gz and .tar files. `Needed to extract the dxvk release.`
+- Windows (the game itself).
 - For multiscreen: two monitors.
 
 ## Installation
 
-Download the latest release zip from the **Releases** page (it contains `d3d9.dll`, `multiscreen.ini` and `data/splitscreen/`; the DLL is built from `source/` and is not stored in the repository). Then:
+1. Download `LAA-Patcher.exe` from https://github.com/doitsujin/dxvk/releases/tag/v3.2.1.
+2. Run `LAA-Patcher.exe` and use it to patch `Fouc.exe` in the game folder.
+3. Download `dxvk-3.2.1.tar.gz` from https://github.com/MehranSpL/LAA-Patcher/releases/tag/Release.
+4. Extract the archive, then extract the resulting `dxvk-3.2.1.tar` file.
+5. Copy `d3d9.dll` from the x32 folder into the game folder.
+6. Rename the copied file from `d3d9.dll` to `d3d9_dxvk.dll`.
+7. Download the latest release ZIP from this project's **Releases** page. It contains:
+- d3d9.dll
+- multiscreen.ini
+- data/splitscreen/
+**Note:** The d3d9.dll file is compiled from the source code in source/ and is not included in the repository itself.
+8. Copy the release's d3d9.dll into the game folder (the same folder as Fouc.exe).
+**multiscreen.ini** is optional. The patch does not generate this file, and all settings use their default values if it is absent. Copy it into the game folder only if you want to customise the settings.
+9. Copy the data/splitscreen/ folder from the release ZIP into the game's data/ folder. The following files should then exist:
+- data/splitscreen/lobby.bed
+- data/splitscreen/splitscreen.patch
+10. Launch the game and select **Split ** from the main menu. If two or more monitors are detected, the game will ask whether each player should have their own monitor (multiscreen) or whether everyone should share a single screen.
 
-1. Copy `d3d9.dll` into the game folder (next to `Fouc.exe`). `multiscreen.ini` is **optional**: the patch never creates it, and without it every option has the default value listed below. Copy it (next to `Fouc.exe` too) only if you want to change something.
-2. Copy the folder `data/splitscreen/` into the game's `data/` folder, so that these files exist:
-   - `data/splitscreen/lobby.bed`
-   - `data/splitscreen/splitscreen.patch`
-3. Start the game and choose **Split screen** in the main menu. With two or more monitors the game asks whether each player should get his own monitor (multiscreen) or share one screen.
-
-To uninstall delete `d3d9.dll`, `multiscreen.ini` (if you copied it) and `data/splitscreen/`. The game itself is left untouched.
+To uninstall delete `d3d9.dll` `d3d9_dxvk.dll`, `multiscreen.ini` (if you copied it) and `data/splitscreen/`. The game itself is left untouched.
 
 ## Configuration (`multiscreen.ini`, optional)
 
