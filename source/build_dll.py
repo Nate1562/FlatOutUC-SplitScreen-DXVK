@@ -132,8 +132,9 @@ D3D9_EXPORTS = sorted(["D3DPERF_BeginEvent", "D3DPERF_EndEvent", "D3DPERF_GetSta
     "Direct3D9EnableMaximizedWindowedModeShim", "Direct3DCreate9", "Direct3DCreate9Ex",
     "Direct3DShaderValidatorCreate9", "PSGPError", "PSGPSampleTexture"])
 assert len(D3D9_EXPORTS) == 15
-IMPORTS = {"kernel32.dll": ["VirtualProtect", "FlushInstructionCache", "GetCurrentProcess", "GetSystemDirectoryA",
-                            "LoadLibraryA", "GetProcAddress", "CreateFileA", "WriteFile", "VirtualAlloc", "GetPrivateProfileIntA"], "user32.dll": ["MessageBoxA", "GetAsyncKeyState", "GetSystemMetrics", "CreateWindowExA", "ShowWindow", "DestroyWindow", "GetDC", "ReleaseDC", "EnumDisplayMonitors", "GetMonitorInfoA", "SetWindowPos", "SetWindowLongA", "GetForegroundWindow", "FillRect", "DrawTextA"], "gdi32.dll": ["StretchDIBits", "CreateSolidBrush", "SetBkMode", "SetTextColor", "CreateFontA", "SelectObject", "DeleteObject"]}
+IMPORTS = {"kernel32.dll": ["VirtualProtect", "FlushInstructionCache", "GetCurrentProcess",
+                 "GetModuleFileNameA", "LoadLibraryA", "GetProcAddress",
+                 "CreateFileA", "WriteFile", "VirtualAlloc", "GetPrivateProfileIntA"], "user32.dll": ["MessageBoxA", "GetAsyncKeyState", "GetSystemMetrics", "CreateWindowExA", "ShowWindow", "DestroyWindow", "GetDC", "ReleaseDC", "EnumDisplayMonitors", "GetMonitorInfoA", "SetWindowPos", "SetWindowLongA", "GetForegroundWindow", "FillRect", "DrawTextA"], "gdi32.dll": ["StretchDIBits", "CreateSolidBrush", "SetBkMode", "SetTextColor", "CreateFontA", "SelectObject", "DeleteObject"]}
 
 def cbytes(b): return "{" + ",".join("0x%02x" % x for x in b) + "}"
 def gen_tables():
