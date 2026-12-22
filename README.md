@@ -58,16 +58,13 @@ The purpose of this fork is to fix the performance issues at high resolutions su
 4. Extract the archive, then extract the resulting `dxvk-3.2.1.tar` file.
 5. Copy `d3d9.dll` from the x32 folder into the game folder.
 6. Rename the copied file from `d3d9.dll` to `d3d9_dxvk.dll`.
-7. Download the latest release ZIP from this project's **Releases** page. It contains:
-- d3d9.dll
-- multiscreen.ini
-- data/splitscreen/
-> **Note:** The d3d9.dll file is compiled from the source code in source/ and is not included in the repository itself.
-8. Copy the release's d3d9.dll into the game folder (the same folder as Fouc.exe). `multiscreen.ini` is **optional**: the patch never creates it, and without it every option has the default value listed below. Copy it (next to `Fouc.exe` too) only if you want to change something.
-9. Copy the data/splitscreen/ folder from the release ZIP into the game's data/ folder. The following files should then exist:
-- data/splitscreen/lobby.bed
-- data/splitscreen/splitscreen.patch
-10. Launch the game and select **Split ** from the main menu. If two or more monitors are detected, the game will ask whether each player should have their own monitor (multiscreen) or whether everyone should share a single screen.
+7. Download the latest release zip from the **Releases** page (it contains `d3d9.dll`, `multiscreen.ini` and `data/splitscreen/`; the DLL is built from `source/` and is not stored in the repository).
+8. Extract the archive.
+9. Copy `d3d9.dll` into the game folder (next to `Fouc.exe`). `multiscreen.ini` is **optional**: the patch never creates it, and without it every option has the default value listed below. Copy it (next to `Fouc.exe` too) only if you want to change something.
+10. Copy the folder `data/splitscreen/` into the game's `data/` folder, so that these files exist:
+   - `data/splitscreen/lobby.bed`
+   - `data/splitscreen/splitscreen.patch`
+11. Start the game and choose **Split screen** in the main menu. With two or more monitors the game asks whether each player should get his own monitor (multiscreen) or share one screen.
 
 To uninstall delete `d3d9.dll` `d3d9_dxvk.dll`, `multiscreen.ini` (if you copied it) and `data/splitscreen/`. The game itself is left untouched.
 
