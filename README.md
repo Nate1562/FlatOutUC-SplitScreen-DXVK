@@ -1,7 +1,5 @@
 # FlatOut: Ultimate Carnage — Split Screen & Multiscreen
 
-**English** | [Русский](README.ru.md)
-
 A community patch that adds **local multiplayer for 2–4 players** to *FlatOut: Ultimate Carnage* (PC):
 
 - **Split screen** — everybody on one monitor (2 players: top / bottom, 3–4 players: quarters).
