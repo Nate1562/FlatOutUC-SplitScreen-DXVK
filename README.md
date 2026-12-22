@@ -126,7 +126,7 @@ The output file must be named `d3d9.dll` (the name is written into the DLL's exp
 
 ## How it works (short)
 
-- `d3d9.dll` forwards `Direct3DCreate9` to the real system DLL and hooks the Direct3D 9 device: each player's view is rendered whole and composed into its screen area or into its own render target / swap chain on the second monitor.
+- `d3d9.dll` forwards `Direct3DCreate9` to the `d3d9_dxvk.dll` DLL and hooks the Direct3D 9 device: each player's view is rendered whole and composed into its screen area or into its own render target / swap chain on the second monitor.
 - Small, verified byte patches and hooks in `Fouc.exe` memory take care of cameras, HUD, input devices, post effects and sound. Every patched place is checked first; if the executable is not the expected original nothing is changed.
 - New functions are exposed to the game's Lua scripts through the `Input` table (monitor count, player claims of controllers, lobby input, and so on).
 
