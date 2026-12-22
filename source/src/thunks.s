@@ -9,7 +9,7 @@
 IMP VirtualProtect
 IMP FlushInstructionCache
 IMP GetCurrentProcess
-IMP GetSystemDirectoryA
+IMP GetModuleFileNameA
 IMP LoadLibraryA
 IMP GetProcAddress
 IMP MessageBoxA
