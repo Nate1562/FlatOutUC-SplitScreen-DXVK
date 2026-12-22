@@ -63,8 +63,7 @@ The purpose of this fork is to fix the performance issues at high resolutions su
 - multiscreen.ini
 - data/splitscreen/
 > **Note:** The d3d9.dll file is compiled from the source code in source/ and is not included in the repository itself.
-8. Copy the release's d3d9.dll into the game folder (the same folder as Fouc.exe).
-**multiscreen.ini** is optional. The patch does not generate this file, and all settings use their default values if it is absent. Copy it into the game folder only if you want to customise the settings.
+8. Copy the release's d3d9.dll into the game folder (the same folder as Fouc.exe). `multiscreen.ini` is **optional**: the patch never creates it, and without it every option has the default value listed below. Copy it (next to `Fouc.exe` too) only if you want to change something.
 9. Copy the data/splitscreen/ folder from the release ZIP into the game's data/ folder. The following files should then exist:
 - data/splitscreen/lobby.bed
 - data/splitscreen/splitscreen.patch
