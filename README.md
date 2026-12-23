@@ -11,9 +11,9 @@ It works as a `d3d9.dll` proxy placed next to the game. **`Fouc.exe` on disk is 
 
 ## This Fork
 
-The purpose of this fork is to fix the performance issues at high resolutions such as 4K by utilizing 2 other projects:
-- LAA-Patcher by MehranSpL (https://github.com/MehranSpL/LAA-Patcher)
-- dxvk by doitsujin (https://github.com/doitsujin/dxvk)
+The purpose of this fork is to fix issues loading textures and performance at high resolutions such as 4K by utilizing 2 other projects:
+- LAA-Patcher by MehranSpL (https://github.com/MehranSpL/LAA-Patcher) `This patch allows Fouc.exe to access more RAM. This is needed for 4 players at high resolutions, without it the game will fail to load the textures.`
+- dxvk by doitsujin (https://github.com/doitsujin/dxvk) `DXVK is a Vulkan-based implementation of D3D8, 9, 10 and 11. This is needed to get good performance for 4 players at high resolutions, D3D9 is single threaded and severely limits performance.`
 
 ## Features
 
@@ -126,7 +126,7 @@ The output file must be named `d3d9.dll` (the name is written into the DLL's exp
 
 ## How it works (short)
 
-- `d3d9.dll` forwards `Direct3DCreate9` to the `d3d9_dxvk.dll` DLL and hooks the Direct3D 9 device: each player's view is rendered whole and composed into its screen area or into its own render target / swap chain on the second monitor.
+- `d3d9.dll` forwards `Direct3DCreate9` to the `d3d9_dxvk.dll` DLL and hooks the Direct3D 9 device: each player's view is rendered whole and composed into its screen area or into its own render target / swap chain on the second monitor.  If `d3d9_dxvk.dll` isn't present in the game folder, it will load `d3d9.dll` from the Windows System.
 - Small, verified byte patches and hooks in `Fouc.exe` memory take care of cameras, HUD, input devices, post effects and sound. Every patched place is checked first; if the executable is not the expected original nothing is changed.
 - New functions are exposed to the game's Lua scripts through the `Input` table (monitor count, player claims of controllers, lobby input, and so on).
 
@@ -135,6 +135,8 @@ The output file must be named `d3d9.dll` (the name is written into the DLL's exp
 - The patch writes **`multiscreen.log`** next to `Fouc.exe`. Please attach it to bug reports, together with the resolution, number and arrangement of monitors, and whether Windows is in *Extend* or *Duplicate* mode.
 - A message "Fouc.exe differs from the expected original" means the executable is not the unpatched original that this build was made for.
 - No second window / picture on monitor 2: check `Borderless` in `multiscreen.ini` and the log.
+- If the game errors out loading textures, be sure to apply the LAA patch as per steps 1 & 2 in [Installation](#installation).
+- If the game is performing poorly, be sure to add d3d9_dxvk.dll to the game folder as per steps 3 to 6 in [Installation](#installation).
 
 ## Legal
 
