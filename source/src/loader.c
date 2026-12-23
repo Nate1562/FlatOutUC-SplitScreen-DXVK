@@ -15,6 +15,7 @@ extern STD int VirtualProtect(void *, u32, u32, u32 *);
 extern STD int FlushInstructionCache(void *, const void *, u32);
 extern STD void *GetCurrentProcess(void);
 extern STD u32 GetModuleFileNameA(void *, char *, u32);
+extern STD u32 GetSystemDirectoryA(char *, u32);
 extern STD void *LoadLibraryA(const char *);
 extern STD void *GetProcAddress(void *, const char *);
 extern STD int MessageBoxA(void *, const char *, const char *, u32);
@@ -64,9 +65,43 @@ static void init_proxy(void *inst) {
             path[n + i] = tail[i];
     }
 
-    /* Load DXVK from the proxy DLL's directory */
+   /* Load DXVK from the proxy DLL's directory */
     h = LoadLibraryA(path);
-    if (!h) return;
+
+    if (!h) {
+        ms_log("WARNING: d3d9_dxvk.dll missing, using Windows D3D9", 0);
+
+        /* Get the actual Windows system directory */
+        n = GetSystemDirectoryA(path, sizeof(path));
+
+        if (n == 0 || n >= sizeof(path))
+            return;
+
+        /* Append the system d3d9.dll filename */
+        if (path[n - 1] != '\\')
+            path[n++] = '\\';
+
+        {
+            static const char tail[] = "d3d9.dll";
+
+            if (n + sizeof(tail) > sizeof(path))
+                return;
+
+            for (i = 0; i < sizeof(tail); i++)
+                path[n + i] = tail[i];
+        }
+
+        /* Load native Windows Direct3D 9 */
+        h = LoadLibraryA(path);
+
+        if (!h) {
+            ms_log("ERROR: Failed to load Windows system d3d9.dll", 0);
+            char msg[] = "Failed to load both DXVK (d3d9_dxvk.dll) and Windows Direct3D 9 (d3d9.dll).\n"
+                 "Ensure that the d3d9_dxvk.dll is in the game folder or that Windows Direct3D 9 is available.";
+            MessageBoxA(0, msg, "FlatOut UC splitscreen", 0x10);
+            return;
+        }
+    }
 
     /* Resolve the real Direct3D 9 exports */
     for (i = 0; i < g_nexp; i++)
