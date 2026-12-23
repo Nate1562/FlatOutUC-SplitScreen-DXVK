@@ -43,6 +43,8 @@ static void put_hex(char *p, u32 v) {
     for (i = 7; i >= 0; i--) { p[i] = "0123456789ABCDEF"[v & 15]; v >>= 4; }
 }
 
+void ms_log(const char *t, int v);
+
 static void init_proxy(void *inst) {
     char path[300];
     u32 n, i;
@@ -199,7 +201,6 @@ static STD int crash_handler(u32 *ep) {
     return 0;
 }
 
-void ms_log(const char *t, int v);
 void ms_restore(void);
 STD int DllMain(void *inst, u32 reason, void *reserved) {
     (void)inst; (void)reserved;
